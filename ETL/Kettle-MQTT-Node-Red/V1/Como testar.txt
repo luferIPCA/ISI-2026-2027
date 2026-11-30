@@ -1,0 +1,95 @@
+
+1- Instalar o Pentaho Kettle
+
+2- Excutar (spoon.bat)
+
+3- Instalar um Broker MQTT (Mosquito, HiveMQ, RabbitMQ, outro...)
+
+3- Executar o broker (numa consola)
+
+	i) servidor para mostrar todos os eventos
+		mosquitto -v
+		
+	ii) Cliente para publicar topicos
+		mosquito_pub
+				mosquitto_sub -t sensor -h localhost (se topico "sensor")
+				mosquitto_sub -t test -h localhost	(se topic="test")
+
+3.1 - Executar o Transformer "Data2MQTT.ktr"
+	- Envia dados para o broker
+
+4 - Instalar Node-Red (mais Node.js)
+
+4.1 - Executar Node-Red (numa consola)
+
+	c:\node-red
+
+4.2 - Testar Node-Red (num browser: http://127.0.0.1:1880/ ou localhost:1889)
+
+	i) com exemplos simples
+	
+		Arrastar para dentro do node-red (os exemplos da pasta V0)
+		
+			- Node-Red-Essential.json
+			- Node-Red - MQTT.json (têm de ter o broker a executar)
+			(experimente fazer: mosquitto_pub -t nodered/msg -h localhost -m "Temperatura :10")
+	
+	ii) com outros exemplos (pasta V1)
+	
+		- MQTT_Chart.json
+		(ver com http://localhost:1880/dashboard)
+	
+7 - Testar Tudo (Mosquito, Node-Red, Kettle)
+	
+		- executar no kettle transformação Data2MQTT.ktr
+		- analisar MQTT_Chart.json no Node-Red
+		- ver dashboard em http://localhost:1880/dashboard
+
+
+----------------
+Installation:
+---------------
+
+1- Download Node.js
+	https://nodejs.org/en/
+	- instalar
+	- testar:
+		- node --version && npm --version
+
+2- Instalar Node-Red
+	https://nodered.org/docs/getting-started/windows#running-on-windows
+	- c:\npm install -g --unsafe-perm node-red
+
+3- Running
+	- c:\node-red
+
+4- Using
+	http://127.0.0.1:1880/
+
+5- Node-Red dashboard
+
+https://flows.nodered.org/node/node-red-dashboard
+https://stevesnoderedguide.com/node-red-dashboard
+https://stevesnoderedguide.com/using-the-node-red-chart-node
+https://www.youtube.com/watch?v=PwG56kuoo-o
+
+6 - Node-Red Messages
+
+https://nodered.org/docs/user-guide/messages
+
+
+7 - See Dashboards
+http://localhost:1880/ui (versão Node-Red 1.0)
+
+-----------------
+How-to
+-----------------
+
+https://www.youtube.com/channel/UCQaB8NXBEPod7Ab8PPCLLAA
+https://www.youtube.com/watch?v=3AR432bguOY
+
+
+Mosquitto
+---------------------
+https://bytesofgigabytes.com/mqtt/windows-command-prompt-as-publisher-and-subscriber/
+
